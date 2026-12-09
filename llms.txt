@@ -1,0 +1,39 @@
+# ArcaneDesk
+
+> Foundry 跑团的智能驾驶。安装、备团、战斗结算，你讲述，它动手。
+
+ArcaneDesk 是 Foundry VTT 的 AI 助手桌面应用（Windows 10/11 与 macOS），把 Foundry 安装管理、AI Agent、语音听写、mod 管理与备份回滚收敛为一个安装包。另提供 arcane-fvtt CLI（供你自己的 Agent 操作 Foundry）与 D&D 5e 2014 中文自动化内容包 Automation Pack。
+
+站点中英文双语，所有中文页面在 /en/ 前缀下有对应英文版。
+
+## 产品
+
+- [ArcaneDesk 首页](https://arcanedesk.net/): 产品能力总览（备团模式 / 战斗模式）与下载入口。
+- [arcane-fvtt CLI](https://arcanedesk.net/products/cli/): 本地 Foundry VTT 操作 CLI：稳定、窄口径、可观测的 runtime primitives。
+- [Automation Pack](https://arcanedesk.net/products/pack/): D&D 5e 2014 中文自动化内容包，职业、法术与特性的 midi-qol 自动化。
+- [路线图](https://arcanedesk.net/roadmap/): 从技术验证到正式发布的公开计划。
+
+## 文档：ArcaneDesk 应用
+
+- [ArcaneDesk 应用概述](https://arcanedesk.net/docs/app/): 桌面应用的概述、安装前提与核心能力。
+- [启动教程](https://arcanedesk.net/docs/app/startup-guide/): 从打开 App（含 macOS「仍要打开」说明）到进入 Demo 世界的全流程。
+- [mod 管理](https://arcanedesk.net/docs/app/mod-management/): arcane mirror 镜像源、镜像内版本不冲突保证、GitHub 链接直装。
+- [国内镜像](https://arcanedesk.net/docs/mirror/): 常用 mod 的国内镜像，zip 下载与 manifest URL 直装。
+
+## 文档：arcane-fvtt CLI
+
+- [快速开始](https://arcanedesk.net/docs/cli/getting-started/): 把你自己的 AI Agent 接上 Foundry，五分钟跑通第一条命令。
+- [命令参考](https://arcanedesk.net/docs/cli/commands/): 命令列表，按连接调试、只读状态、世界维护、战斗写入四组分类。
+- [标准战斗流程](https://arcanedesk.net/docs/cli/combat-flow/): 开战、build-combat-catalog、combat-context 与 execute-turn 的完整回合流程。
+- [Turn Protocol v2](https://arcanedesk.net/docs/cli/turn-protocol/): battle-context 的三种 input.mode、selection 校验与 execute-turn 请求格式。
+- [世界维护示例](https://arcanedesk.net/docs/cli/world-maintenance/): asset-upload、actor 导入、图片同步、双语规则同步与批量迁移。
+- [安全边界与性能](https://arcanedesk.net/docs/cli/security-performance/): allowlist、debug-eval 开关、密码脱敏与 combat agent 性能约束。
+
+## 文档：Automation Pack
+
+- [Automation Pack 概览](https://arcanedesk.net/docs/pack/): 兼容基线、内容范围与设计理念。
+- [安装 Automation Pack](https://arcanedesk.net/docs/pack/install/): 在 Foundry VTT 中安装与启用 Automation Pack 的步骤。
+
+## English
+
+- [Docs Center](https://arcanedesk.net/en/docs/): English versions of all documentation above.

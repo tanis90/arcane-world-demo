@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Compatibility baseline, content scope, and design principles of the ArcaneDesk D&amp;D 5e 2014 Chinese automation pack."><meta name="generator" content="Astro v7.2.9"><link rel="icon" href="/arcane-world-demo/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/arcane-world-demo/favicon.png"><link rel="apple-touch-icon" href="/arcane-world-demo/apple-touch-icon.png"><title>Automation Pack overview | ArcaneDesk</title><link rel="canonical" href="https://arcanedesk.net/arcane-world-demo/en/docs/pack/"><link rel="alternate" hreflang="zh-CN" href="https://arcanedesk.net/arcane-world-demo/en/docs/pack/"><link rel="alternate" hreflang="en" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/pack/"><link rel="alternate" hreflang="x-default" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/pack/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:title" content="Automation Pack overview | ArcaneDesk"><meta property="og:description" content="Compatibility baseline, content scope, and design principles of the ArcaneDesk D&amp;D 5e 2014 Chinese automation pack."><meta property="og:url" content="https://arcanedesk.net/arcane-world-demo/en/docs/pack/"><meta property="og:site_name" content="ArcaneDesk"><meta property="og:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Automation Pack overview | ArcaneDesk"><meta name="twitter:description" content="Compatibility baseline, content scope, and design principles of the ArcaneDesk D&amp;D 5e 2014 Chinese automation pack."><meta name="twitter:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><link rel="stylesheet" href="/arcane-world-demo/_astro/MarketingLayout.YRsGKina.css"></head><body><div class="marketing-layout"><header class="site-header" id="site-header-4jdcdc"><div class="container"><a class="site-brand" href="/arcane-world-demo/" aria-label="ArcaneDesk"><img class="site-brand-mark" src="/arcane-world-demo/_astro/arcane-mark.DKWRTYls.png" width="640" height="640" alt="" aria-hidden="true"><span>ArcaneDesk</span></a><nav class="site-nav" data-nav><a href="/arcane-world-demo/worlds/" class>奥法世界</a><a href="https://arcanemap.com/" target="_blank" rel="noopener noreferrer">奥法地图</a><a href="/arcane-world-demo/guide/table-setup/" class>开团指南</a><a href="/arcane-world-demo/docs/" class="active">文档</a><span class="lang-switch" aria-label="Language switch"><a href="https://arcanedesk.net/arcane-world-demo/en/docs/pack/" hreflang="zh-CN" class="active">中文</a><span>/</span><a href="https://arcanedesk.app/en/arcane-world-demo/en/docs/pack/" hreflang="en" class>EN</a></span></nav><button class="mobile-menu-btn" type="button" aria-label="Toggle menu" data-menu-btn aria-expanded="false">☰</button></div></header><script>(function(){const headerId = "site-header-4jdcdc";
+
+  (function () {
+    const header = document.getElementById(headerId);
+    if (!header) return;
+    const btn = header.querySelector('[data-menu-btn]');
+    const nav = header.querySelector('[data-nav]');
+    const closeMenu = () => {
+      nav?.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    };
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    header.querySelector('[data-world-faq-link]')?.addEventListener('click', closeMenu);
+    header.querySelector('[data-world-contact-open]')?.addEventListener('click', () => {
+      const contactDialog = document.getElementById('worlds-contact-dialog');
+      if (contactDialog instanceof HTMLDialogElement) contactDialog.showModal();
+      closeMenu();
+    });
+  })();
+})();</script><main><div class="container docs-layout"><aside class="docs-sidebar"><nav aria-label="文档"><a href="/arcane-world-demo/docs/" class="docs-sidebar-home">文档中心</a><div class="docs-sidebar-group"><span class="docs-sidebar-label">ArcaneDesk</span><ul><li><a href="/arcane-world-demo/docs/app/">应用概览</a></li><li><a href="/arcane-world-demo/docs/app/startup-guide/">启动教程</a></li><li><a href="/arcane-world-demo/docs/app/mod-management/">mod管理</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane-fvtt CLI</span><ul><li><a href="/arcane-world-demo/docs/cli/getting-started/">快速开始</a></li><li><a href="/arcane-world-demo/docs/cli/turn-protocol/">Turn Protocol</a></li><li><a href="/arcane-world-demo/docs/cli/combat-flow/">标准战斗流程</a></li><li><a href="/arcane-world-demo/docs/cli/commands/">命令参考</a></li><li><a href="/arcane-world-demo/docs/cli/world-maintenance/">世界维护示例</a></li><li><a href="/arcane-world-demo/docs/cli/security-performance/">安全边界与性能</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">Automation Pack</span><ul><li><a href="/arcane-world-demo/docs/pack/" class="active" aria-current="page">Pack 概览</a></li><li><a href="/arcane-world-demo/docs/pack/install/">安装指南</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane mirror</span><ul><li><a href="/arcane-world-demo/docs/mirror/">国内镜像</a></li></ul></div></nav></aside><article class="docs-content"><h1>Automation Pack overview</h1><p>Automation Pack is ArcaneDesk’s self-developed D&amp;D 5e 2014 Chinese combat-automation mod, designed for agent-driven play: attack rolls, damage, and effects for classes, subclasses, spells, and features resolve automatically.</p>
+<h2 id="compatibility-baseline">Compatibility baseline</h2>
+<ul>
+<li><strong>Foundry VTT</strong>: <code>13.351</code> (<code>module.json</code> <code>compatibility.verified</code>)</li>
+<li><strong>dnd5e system</strong>: <code>5.3.3</code></li>
+<li><strong>Module ID</strong>: <code>arcane-dnd5e-2014-automation</code></li>
+<li><strong>Current version</strong>: see the <a href="/arcane-world-demo/en/docs/mirror/">Mirror Catalog</a></li>
+</ul>
+<h2 id="recommended-dependencies">Recommended dependencies</h2>
+<p>The pack works best alongside the following modules:</p>
+<ul>
+<li>midi-qol</li>
+<li>DAE (Dynamic Active Effects)</li>
+<li>Item Macro</li>
+<li>Active Auras</li>
+<li>ATL (Automatic Token Lighting)</li>
+<li>Aura Effects</li>
+<li>Times Up</li>
+<li>Foundry VTT Actor Studio</li>
+</ul>
+<p>See the <code>relationships.recommends</code> list in <code>module.json</code> for the exact set. All of them are mirrored in the <a href="/arcane-world-demo/en/docs/mirror/">Mirror Catalog</a> and install via manifest URL.</p>
+<h2 id="content-scope">Content scope</h2>
+<p>It covers classes, subclasses, class features, spells, races, backgrounds, feats, and equipment, kept in sync with dnd5e 5.3.3; exact contents are defined by each release.</p>
+<h2 id="design-principle">Design principle</h2>
+<p>Automation handles dice, damage, effects, and resource consumption according to the rules; interpretation, exceptions, positioning, and DM adjudication remain the DM’s final call.</p>
+<h2 id="installation">Installation</h2>
+<p>See <a href="/arcane-world-demo/en/docs/pack/install/">Install Automation Pack</a>.</p>
+</article></div></main><footer class="site-footer"><div class="container"><div class="divider-ornament" aria-hidden="true"><span>◆</span></div><div class="footer-grid"><div class="footer-col"><h4>产品</h4><a href="/arcane-world-demo/#features">产品</a><a href="/arcane-world-demo/products/pack/">内容包</a><a href="/arcane-world-demo/roadmap">路线图</a></div><div class="footer-col"><h4>资源</h4><a href="/arcane-world-demo/docs/">文档</a><a href="/arcane-world-demo/products/cli/">CLI</a><a href="/arcane-world-demo/products/pack/">内容包</a></div><div class="footer-col"><h4>合规</h4><a href="/arcane-world-demo/#faq">FAQ</a></div></div><div class="footer-bottom"><div class="footer-legal"><span>© 2026 ArcaneDesk. 保留所有权利。</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026005474号-4</a></div><span>Foundry VTT 是 Foundry Gaming LLC 的商标。ArcaneDesk 不重新分发 Foundry 本体。</span></div></div></footer></div></body></html>

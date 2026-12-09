@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="The arcane-fvtt CLI command reference, grouped into connection, read-only, world maintenance, and combat write commands."><meta name="generator" content="Astro v7.2.9"><link rel="icon" href="/arcane-world-demo/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/arcane-world-demo/favicon.png"><link rel="apple-touch-icon" href="/arcane-world-demo/apple-touch-icon.png"><title>Commands | ArcaneDesk</title><link rel="canonical" href="https://arcanedesk.net/arcane-world-demo/en/docs/cli/commands/"><link rel="alternate" hreflang="zh-CN" href="https://arcanedesk.net/arcane-world-demo/en/docs/cli/commands/"><link rel="alternate" hreflang="en" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/cli/commands/"><link rel="alternate" hreflang="x-default" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/cli/commands/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:title" content="Commands | ArcaneDesk"><meta property="og:description" content="The arcane-fvtt CLI command reference, grouped into connection, read-only, world maintenance, and combat write commands."><meta property="og:url" content="https://arcanedesk.net/arcane-world-demo/en/docs/cli/commands/"><meta property="og:site_name" content="ArcaneDesk"><meta property="og:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Commands | ArcaneDesk"><meta name="twitter:description" content="The arcane-fvtt CLI command reference, grouped into connection, read-only, world maintenance, and combat write commands."><meta name="twitter:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><link rel="stylesheet" href="/arcane-world-demo/_astro/MarketingLayout.YRsGKina.css"></head><body><div class="marketing-layout"><header class="site-header" id="site-header-ewwjeb"><div class="container"><a class="site-brand" href="/arcane-world-demo/" aria-label="ArcaneDesk"><img class="site-brand-mark" src="/arcane-world-demo/_astro/arcane-mark.DKWRTYls.png" width="640" height="640" alt="" aria-hidden="true"><span>ArcaneDesk</span></a><nav class="site-nav" data-nav><a href="/arcane-world-demo/worlds/" class>奥法世界</a><a href="https://arcanemap.com/" target="_blank" rel="noopener noreferrer">奥法地图</a><a href="/arcane-world-demo/guide/table-setup/" class>开团指南</a><a href="/arcane-world-demo/docs/" class="active">文档</a><span class="lang-switch" aria-label="Language switch"><a href="https://arcanedesk.net/arcane-world-demo/en/docs/cli/commands/" hreflang="zh-CN" class="active">中文</a><span>/</span><a href="https://arcanedesk.app/en/arcane-world-demo/en/docs/cli/commands/" hreflang="en" class>EN</a></span></nav><button class="mobile-menu-btn" type="button" aria-label="Toggle menu" data-menu-btn aria-expanded="false">☰</button></div></header><script>(function(){const headerId = "site-header-ewwjeb";
+
+  (function () {
+    const header = document.getElementById(headerId);
+    if (!header) return;
+    const btn = header.querySelector('[data-menu-btn]');
+    const nav = header.querySelector('[data-nav]');
+    const closeMenu = () => {
+      nav?.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    };
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    header.querySelector('[data-world-faq-link]')?.addEventListener('click', closeMenu);
+    header.querySelector('[data-world-contact-open]')?.addEventListener('click', () => {
+      const contactDialog = document.getElementById('worlds-contact-dialog');
+      if (contactDialog instanceof HTMLDialogElement) contactDialog.showModal();
+      closeMenu();
+    });
+  })();
+})();</script><main><div class="container docs-layout"><aside class="docs-sidebar"><nav aria-label="文档"><a href="/arcane-world-demo/docs/" class="docs-sidebar-home">文档中心</a><div class="docs-sidebar-group"><span class="docs-sidebar-label">ArcaneDesk</span><ul><li><a href="/arcane-world-demo/docs/app/">应用概览</a></li><li><a href="/arcane-world-demo/docs/app/startup-guide/">启动教程</a></li><li><a href="/arcane-world-demo/docs/app/mod-management/">mod管理</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane-fvtt CLI</span><ul><li><a href="/arcane-world-demo/docs/cli/getting-started/">快速开始</a></li><li><a href="/arcane-world-demo/docs/cli/turn-protocol/">Turn Protocol</a></li><li><a href="/arcane-world-demo/docs/cli/combat-flow/">标准战斗流程</a></li><li><a href="/arcane-world-demo/docs/cli/commands/" class="active" aria-current="page">命令参考</a></li><li><a href="/arcane-world-demo/docs/cli/world-maintenance/">世界维护示例</a></li><li><a href="/arcane-world-demo/docs/cli/security-performance/">安全边界与性能</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">Automation Pack</span><ul><li><a href="/arcane-world-demo/docs/pack/">Pack 概览</a></li><li><a href="/arcane-world-demo/docs/pack/install/">安装指南</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane mirror</span><ul><li><a href="/arcane-world-demo/docs/mirror/">国内镜像</a></li></ul></div></nav></aside><article class="docs-content"><h1>Commands</h1><p>The <code>arcane-fvtt</code> CLI commands are grouped by responsibility: connection/debugging, read-only state, world-maintenance primitives, and combat-write primitives.</p>
+<h2 id="connection-and-debugging">Connection and debugging</h2>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>tabs</span></span>
+<span class="line"><span>login</span></span>
+<span class="line"><span>doctor</span></span>
+<span class="line"><span>wait-ready</span></span>
+<span class="line"><span>screenshot</span></span>
+<span class="line"><span>bring-front</span></span>
+<span class="line"><span>canvas-click</span></span>
+<span class="line"><span>debug-eval</span></span>
+<span class="line"><span>profile-execute-turn</span></span></code></pre>
+<ul>
+<li><code>login</code>: select and log in to a Foundry account by display name or user ID inside the controlled Chrome.</li>
+<li><code>doctor</code>: check world, system, module, GM, and combat readiness.</li>
+<li><code>debug-eval</code>: a manual debugging back door, disabled by default. Only runs when <code>ARCANE_FVTT_DEBUG_EVAL=1</code> is set.</li>
+</ul>
+<h2 id="read-only-state">Read-only state</h2>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>world-info</span></span>
+<span class="line"><span>scene-snapshot</span></span>
+<span class="line"><span>combat-snapshot</span></span>
+<span class="line"><span>actor-search</span></span>
+<span class="line"><span>actor-get</span></span>
+<span class="line"><span>actor-export</span></span>
+<span class="line"><span>token-details</span></span>
+<span class="line"><span>token-actions</span></span>
+<span class="line"><span>build-combat-catalog</span></span>
+<span class="line"><span>combat-context</span></span>
+<span class="line"><span>list-catalog-actions</span></span>
+<span class="line"><span>verify-catalog</span></span>
+<span class="line"><span>refresh-token-actions</span></span>
+<span class="line"><span>action-result</span></span></code></pre>
+<ul>
+<li><code>world-info</code>: returns the current world, system, module versions, and activation status.</li>
+<li><code>combat-snapshot</code> / <code>scene-snapshot</code>: read full snapshots of combat or scene state.</li>
+<li><code>build-combat-catalog</code>: build a token catalog from the current scene for use with <code>combat-context</code>.</li>
+<li><code>combat-context</code>: return the current combatant’s action contract following Turn Protocol v2.</li>
+</ul>
+<h2 id="world-maintenance-primitives">World-maintenance primitives</h2>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>asset-upload</span></span>
+<span class="line"><span>actor-create-from-compendium</span></span>
+<span class="line"><span>actor-import</span></span>
+<span class="line"><span>actor-update</span></span>
+<span class="line"><span>actor-damage-migrate</span></span>
+<span class="line"><span>actor-bilingual-sync</span></span>
+<span class="line"><span>actor-add-items</span></span>
+<span class="line"><span>actor-add-items-from-compendium</span></span>
+<span class="line"><span>actor-set-image</span></span></code></pre>
+<ul>
+<li><code>asset-upload</code>: upload a local image into Foundry data storage.</li>
+<li><code>actor-create-from-compendium</code>: clone an NPC from a compendium and patch it on creation.</li>
+<li><code>actor-damage-migrate</code>: audit legacy attack damage bonuses against a strict manifest and save full rollback snapshots locally.</li>
+<li><code>actor-bilingual-sync</code>: audit or sync bilingual actor rules data and overwrite unlinked token synthetic Actors/ActorDeltas.</li>
+</ul>
+<h2 id="combat-write-primitives">Combat-write primitives</h2>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>create-token</span></span>
+<span class="line"><span>delete-token</span></span>
+<span class="line"><span>use-action</span></span>
+<span class="line"><span>execute-turn</span></span>
+<span class="line"><span>use-catalog-action</span></span>
+<span class="line"><span>apply-token-state</span></span>
+<span class="line"><span>start-combat</span></span>
+<span class="line"><span>next-turn</span></span>
+<span class="line"><span>advance-turn</span></span></code></pre>
+<ul>
+<li><code>execute-turn</code>: submit an action following Turn Protocol v2 and receive a four-state receipt.</li>
+<li><code>apply-token-state</code>: directly apply token HP/effect state changes.</li>
+<li><code>start-combat</code> / <code>next-turn</code> / <code>advance-turn</code>: combat lifecycle control commands.</li>
+</ul>
+<h2 id="character-sheet-entry-primitives">Character-sheet entry primitives</h2>
+<p>When you need to prove the character-sheet entry path, use <code>activity-ui-click</code>. It opens the default dnd5e character sheet, switches to the spell or item tab, locates the <code>activity-use</code> control for the Item/Activity, and sends a real CDP mouse event. The returned <code>receipt.isTrusted</code> must be <code>true</code>:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:var(--astro-code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">  "actorIdentifier"</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-token-string-expression)"> "Wave B QA Caster"</span><span style="color:var(--astro-code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">  "itemIdentifier"</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-token-string-expression)"> "guiding-bolt"</span><span style="color:var(--astro-code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">  "activityIdentifier"</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-token-string-expression)"> "cast"</span><span style="color:var(--astro-code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">  "targetTokenIds"</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-foreground)"> [</span><span style="color:var(--astro-code-token-string-expression)">"Wave B QA Fail A"</span><span style="color:var(--astro-code-foreground)">]</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">}</span></span></code></pre>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:var(--astro-code-foreground)">npm run fvtt:cdp </span><span style="color:var(--astro-code-token-keyword)">--</span><span style="color:var(--astro-code-token-keyword)"> --</span><span style="color:var(--astro-code-foreground)">port </span><span style="color:var(--astro-code-token-constant)">9230</span><span style="color:var(--astro-code-token-keyword)"> --</span><span style="color:var(--astro-code-foreground)">target</span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-foreground)">url http:</span><span style="color:var(--astro-code-token-keyword)">//</span><span style="color:var(--astro-code-token-constant)">127.0</span><span style="color:var(--astro-code-foreground)">.</span><span style="color:var(--astro-code-token-constant)">0.1</span><span style="color:var(--astro-code-foreground)">:</span><span style="color:var(--astro-code-token-constant)">30000</span><span style="color:var(--astro-code-foreground)"> activity</span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-foreground)">ui</span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-foreground)">click </span><span style="color:var(--astro-code-token-keyword)">--</span><span style="color:var(--astro-code-foreground)">json </span><span style="color:var(--astro-code-token-string-expression)">'@activity-click.json'</span></span></code></pre>
+<p>To prove that concentration can be broken through the dnd5e character sheet, use <code>effect-ui-break-concentration</code>:</p>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:var(--astro-code-foreground)">{</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">  "actorIdentifier"</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-token-string-expression)"> "Wave B QA Caster"</span><span style="color:var(--astro-code-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--astro-code-token-keyword)">  "effectIdentifier"</span><span style="color:var(--astro-code-token-punctuation)">:</span><span style="color:var(--astro-code-token-string-expression)"> "ActiveEffectId"</span></span>
+<span class="line"><span style="color:var(--astro-code-foreground)">}</span></span></code></pre>
+<pre class="astro-code css-variables" style="background-color:var(--astro-code-background);color:var(--astro-code-foreground); overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:var(--astro-code-foreground)">npm run fvtt:cdp </span><span style="color:var(--astro-code-token-keyword)">--</span><span style="color:var(--astro-code-token-keyword)"> --</span><span style="color:var(--astro-code-foreground)">port </span><span style="color:var(--astro-code-token-constant)">9230</span><span style="color:var(--astro-code-token-keyword)"> --</span><span style="color:var(--astro-code-foreground)">target</span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-foreground)">url http:</span><span style="color:var(--astro-code-token-keyword)">//</span><span style="color:var(--astro-code-token-constant)">127.0</span><span style="color:var(--astro-code-foreground)">.</span><span style="color:var(--astro-code-token-constant)">0.1</span><span style="color:var(--astro-code-foreground)">:</span><span style="color:var(--astro-code-token-constant)">30000</span><span style="color:var(--astro-code-foreground)"> effect</span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-foreground)">ui</span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-foreground)">break</span><span style="color:var(--astro-code-token-keyword)">-</span><span style="color:var(--astro-code-foreground)">concentration </span><span style="color:var(--astro-code-token-keyword)">--</span><span style="color:var(--astro-code-foreground)">json </span><span style="color:var(--astro-code-token-string-expression)">'@break-concentration.json'</span></span></code></pre>
+<p>These commands are local QA primitives only; they are not part of Turn Protocol and do not replace player or DM decisions.</p>
+</article></div></main><footer class="site-footer"><div class="container"><div class="divider-ornament" aria-hidden="true"><span>◆</span></div><div class="footer-grid"><div class="footer-col"><h4>产品</h4><a href="/arcane-world-demo/#features">产品</a><a href="/arcane-world-demo/products/pack/">内容包</a><a href="/arcane-world-demo/roadmap">路线图</a></div><div class="footer-col"><h4>资源</h4><a href="/arcane-world-demo/docs/">文档</a><a href="/arcane-world-demo/products/cli/">CLI</a><a href="/arcane-world-demo/products/pack/">内容包</a></div><div class="footer-col"><h4>合规</h4><a href="/arcane-world-demo/#faq">FAQ</a></div></div><div class="footer-bottom"><div class="footer-legal"><span>© 2026 ArcaneDesk. 保留所有权利。</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026005474号-4</a></div><span>Foundry VTT 是 Foundry Gaming LLC 的商标。ArcaneDesk 不重新分发 Foundry 本体。</span></div></div></footer></div></body></html>

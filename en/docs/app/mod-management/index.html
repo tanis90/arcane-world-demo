@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="The pain points of FVTT mod management and ArcaneDesk's answers — the arcane mirror catalog, guaranteed-compatible versions, and one-link installs from GitHub."><meta name="generator" content="Astro v7.2.9"><link rel="icon" href="/arcane-world-demo/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/arcane-world-demo/favicon.png"><link rel="apple-touch-icon" href="/arcane-world-demo/apple-touch-icon.png"><title>ArcaneDesk mod management | ArcaneDesk</title><link rel="canonical" href="https://arcanedesk.net/arcane-world-demo/en/docs/app/mod-management/"><link rel="alternate" hreflang="zh-CN" href="https://arcanedesk.net/arcane-world-demo/en/docs/app/mod-management/"><link rel="alternate" hreflang="en" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/app/mod-management/"><link rel="alternate" hreflang="x-default" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/app/mod-management/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:title" content="ArcaneDesk mod management | ArcaneDesk"><meta property="og:description" content="The pain points of FVTT mod management and ArcaneDesk's answers — the arcane mirror catalog, guaranteed-compatible versions, and one-link installs from GitHub."><meta property="og:url" content="https://arcanedesk.net/arcane-world-demo/en/docs/app/mod-management/"><meta property="og:site_name" content="ArcaneDesk"><meta property="og:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ArcaneDesk mod management | ArcaneDesk"><meta name="twitter:description" content="The pain points of FVTT mod management and ArcaneDesk's answers — the arcane mirror catalog, guaranteed-compatible versions, and one-link installs from GitHub."><meta name="twitter:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><link rel="stylesheet" href="/arcane-world-demo/_astro/MarketingLayout.YRsGKina.css"></head><body><div class="marketing-layout"><header class="site-header" id="site-header-r5k8u7"><div class="container"><a class="site-brand" href="/arcane-world-demo/" aria-label="ArcaneDesk"><img class="site-brand-mark" src="/arcane-world-demo/_astro/arcane-mark.DKWRTYls.png" width="640" height="640" alt="" aria-hidden="true"><span>ArcaneDesk</span></a><nav class="site-nav" data-nav><a href="/arcane-world-demo/worlds/" class>奥法世界</a><a href="https://arcanemap.com/" target="_blank" rel="noopener noreferrer">奥法地图</a><a href="/arcane-world-demo/guide/table-setup/" class>开团指南</a><a href="/arcane-world-demo/docs/" class="active">文档</a><span class="lang-switch" aria-label="Language switch"><a href="https://arcanedesk.net/arcane-world-demo/en/docs/app/mod-management/" hreflang="zh-CN" class="active">中文</a><span>/</span><a href="https://arcanedesk.app/en/arcane-world-demo/en/docs/app/mod-management/" hreflang="en" class>EN</a></span></nav><button class="mobile-menu-btn" type="button" aria-label="Toggle menu" data-menu-btn aria-expanded="false">☰</button></div></header><script>(function(){const headerId = "site-header-r5k8u7";
+
+  (function () {
+    const header = document.getElementById(headerId);
+    if (!header) return;
+    const btn = header.querySelector('[data-menu-btn]');
+    const nav = header.querySelector('[data-nav]');
+    const closeMenu = () => {
+      nav?.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    };
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    header.querySelector('[data-world-faq-link]')?.addEventListener('click', closeMenu);
+    header.querySelector('[data-world-contact-open]')?.addEventListener('click', () => {
+      const contactDialog = document.getElementById('worlds-contact-dialog');
+      if (contactDialog instanceof HTMLDialogElement) contactDialog.showModal();
+      closeMenu();
+    });
+  })();
+})();</script><main><div class="container docs-layout"><aside class="docs-sidebar"><nav aria-label="文档"><a href="/arcane-world-demo/docs/" class="docs-sidebar-home">文档中心</a><div class="docs-sidebar-group"><span class="docs-sidebar-label">ArcaneDesk</span><ul><li><a href="/arcane-world-demo/docs/app/">应用概览</a></li><li><a href="/arcane-world-demo/docs/app/startup-guide/">启动教程</a></li><li><a href="/arcane-world-demo/docs/app/mod-management/" class="active" aria-current="page">mod管理</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane-fvtt CLI</span><ul><li><a href="/arcane-world-demo/docs/cli/getting-started/">快速开始</a></li><li><a href="/arcane-world-demo/docs/cli/turn-protocol/">Turn Protocol</a></li><li><a href="/arcane-world-demo/docs/cli/combat-flow/">标准战斗流程</a></li><li><a href="/arcane-world-demo/docs/cli/commands/">命令参考</a></li><li><a href="/arcane-world-demo/docs/cli/world-maintenance/">世界维护示例</a></li><li><a href="/arcane-world-demo/docs/cli/security-performance/">安全边界与性能</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">Automation Pack</span><ul><li><a href="/arcane-world-demo/docs/pack/">Pack 概览</a></li><li><a href="/arcane-world-demo/docs/pack/install/">安装指南</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane mirror</span><ul><li><a href="/arcane-world-demo/docs/mirror/">国内镜像</a></li></ul></div></nav></aside><article class="docs-content"><h1>ArcaneDesk mod management</h1><h2 id="pain-points">Pain points</h2>
+<ol>
+<li>FVTT’s own mod management requires a VPN in China.</li>
+<li>Mods depend on each other — a breaking change from one mod’s version upgrade can take down the whole chain.</li>
+</ol>
+<h2 id="what-we-do">What we do</h2>
+<ol>
+<li>We maintain <strong>arcane mirror</strong>, a mirror catalog of commonly used mods, for easy downloads and updates.</li>
+<li>We guarantee the mirrored mods never conflict with each other.</li>
+<li>And if your machine can reach GitHub directly, just hand ArcaneDesk a mod’s GitHub link and it installs automatically.</li>
+</ol>
+<h2 id="usage">Usage</h2>
+<p>Find the mod you need in the <a href="/arcane-world-demo/en/docs/mirror/">Mirror Catalog</a>, then:</p>
+<ul>
+<li>Download the zip and extract it into your Foundry data directory;</li>
+<li>or copy the manifest URL and paste it into Foundry’s “Install Module → Manifest URL” field to install directly.</li>
+</ul>
+</article></div></main><footer class="site-footer"><div class="container"><div class="divider-ornament" aria-hidden="true"><span>◆</span></div><div class="footer-grid"><div class="footer-col"><h4>产品</h4><a href="/arcane-world-demo/#features">产品</a><a href="/arcane-world-demo/products/pack/">内容包</a><a href="/arcane-world-demo/roadmap">路线图</a></div><div class="footer-col"><h4>资源</h4><a href="/arcane-world-demo/docs/">文档</a><a href="/arcane-world-demo/products/cli/">CLI</a><a href="/arcane-world-demo/products/pack/">内容包</a></div><div class="footer-col"><h4>合规</h4><a href="/arcane-world-demo/#faq">FAQ</a></div></div><div class="footer-bottom"><div class="footer-legal"><span>© 2026 ArcaneDesk. 保留所有权利。</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026005474号-4</a></div><span>Foundry VTT 是 Foundry Gaming LLC 的商标。ArcaneDesk 不重新分发 Foundry 本体。</span></div></div></footer></div></body></html>

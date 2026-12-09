@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="从打开 App 到进入 Demo 世界:配图走完 ArcaneDesk 首次启动与 Foundry VTT 一键安装全流程。"><meta name="generator" content="Astro v7.2.9"><link rel="icon" href="/arcane-world-demo/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/arcane-world-demo/favicon.png"><link rel="apple-touch-icon" href="/arcane-world-demo/apple-touch-icon.png"><title>ArcaneDesk 启动教程 | ArcaneDesk</title><link rel="canonical" href="https://arcanedesk.net/arcane-world-demo/docs/app/startup-guide/"><link rel="alternate" hreflang="zh-CN" href="https://arcanedesk.net/arcane-world-demo/docs/app/startup-guide/"><link rel="alternate" hreflang="en" href="https://arcanedesk.app/en/arcane-world-demo/docs/app/startup-guide/"><link rel="alternate" hreflang="x-default" href="https://arcanedesk.app/en/arcane-world-demo/docs/app/startup-guide/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:title" content="ArcaneDesk 启动教程 | ArcaneDesk"><meta property="og:description" content="从打开 App 到进入 Demo 世界:配图走完 ArcaneDesk 首次启动与 Foundry VTT 一键安装全流程。"><meta property="og:url" content="https://arcanedesk.net/arcane-world-demo/docs/app/startup-guide/"><meta property="og:site_name" content="ArcaneDesk"><meta property="og:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ArcaneDesk 启动教程 | ArcaneDesk"><meta name="twitter:description" content="从打开 App 到进入 Demo 世界:配图走完 ArcaneDesk 首次启动与 Foundry VTT 一键安装全流程。"><meta name="twitter:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><link rel="stylesheet" href="/arcane-world-demo/_astro/MarketingLayout.YRsGKina.css"></head><body><div class="marketing-layout"><header class="site-header" id="site-header-lzhh1t"><div class="container"><a class="site-brand" href="/arcane-world-demo/" aria-label="ArcaneDesk"><img class="site-brand-mark" src="/arcane-world-demo/_astro/arcane-mark.DKWRTYls.png" width="640" height="640" alt="" aria-hidden="true"><span>ArcaneDesk</span></a><nav class="site-nav" data-nav><a href="/arcane-world-demo/worlds/" class>奥法世界</a><a href="https://arcanemap.com/" target="_blank" rel="noopener noreferrer">奥法地图</a><a href="/arcane-world-demo/guide/table-setup/" class>开团指南</a><a href="/arcane-world-demo/docs/" class="active">文档</a><span class="lang-switch" aria-label="Language switch"><a href="https://arcanedesk.net/arcane-world-demo/docs/app/startup-guide/" hreflang="zh-CN" class="active">中文</a><span>/</span><a href="https://arcanedesk.app/en/arcane-world-demo/docs/app/startup-guide/" hreflang="en" class>EN</a></span></nav><button class="mobile-menu-btn" type="button" aria-label="Toggle menu" data-menu-btn aria-expanded="false">☰</button></div></header><script>(function(){const headerId = "site-header-lzhh1t";
+
+  (function () {
+    const header = document.getElementById(headerId);
+    if (!header) return;
+    const btn = header.querySelector('[data-menu-btn]');
+    const nav = header.querySelector('[data-nav]');
+    const closeMenu = () => {
+      nav?.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    };
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    header.querySelector('[data-world-faq-link]')?.addEventListener('click', closeMenu);
+    header.querySelector('[data-world-contact-open]')?.addEventListener('click', () => {
+      const contactDialog = document.getElementById('worlds-contact-dialog');
+      if (contactDialog instanceof HTMLDialogElement) contactDialog.showModal();
+      closeMenu();
+    });
+  })();
+})();</script><main><div class="container docs-layout"><aside class="docs-sidebar"><nav aria-label="文档"><a href="/arcane-world-demo/docs/" class="docs-sidebar-home">文档中心</a><div class="docs-sidebar-group"><span class="docs-sidebar-label">ArcaneDesk</span><ul><li><a href="/arcane-world-demo/docs/app/">应用概览</a></li><li><a href="/arcane-world-demo/docs/app/startup-guide/" class="active" aria-current="page">启动教程</a></li><li><a href="/arcane-world-demo/docs/app/mod-management/">mod管理</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane-fvtt CLI</span><ul><li><a href="/arcane-world-demo/docs/cli/getting-started/">快速开始</a></li><li><a href="/arcane-world-demo/docs/cli/turn-protocol/">Turn Protocol</a></li><li><a href="/arcane-world-demo/docs/cli/combat-flow/">标准战斗流程</a></li><li><a href="/arcane-world-demo/docs/cli/commands/">命令参考</a></li><li><a href="/arcane-world-demo/docs/cli/world-maintenance/">世界维护示例</a></li><li><a href="/arcane-world-demo/docs/cli/security-performance/">安全边界与性能</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">Automation Pack</span><ul><li><a href="/arcane-world-demo/docs/pack/">Pack 概览</a></li><li><a href="/arcane-world-demo/docs/pack/install/">安装指南</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane mirror</span><ul><li><a href="/arcane-world-demo/docs/mirror/">国内镜像</a></li></ul></div></nav></aside><article class="docs-content"><h1>ArcaneDesk 启动教程</h1><p>第一次使用 ArcaneDesk?跟着下面九步走,从下载 FVTT 到进入 Demo 世界。</p>
+<h2 id="0-下载-fvttrelease-13">0. 下载 FVTT(Release 13)</h2>
+<p>在 Foundry 官网下载页,<strong>Download Version 务必选择 Release 13 开头的大版本</strong>(ArcaneDesk 目前只支持 13 系),Operating System 选择你的系统。之后两种方式任选:</p>
+<ul>
+<li>点 <strong>TIMED URL</strong> 复制临时下载链接,直接发给 ArcaneDesk,让它下载安装;</li>
+<li>或点 <strong>DOWNLOAD</strong> 自行下载,再把下载好的文件位置告诉 ArcaneDesk。</li>
+</ul>
+<p><img alt="Foundry 官网下载页:选择 Release 13 与操作系统" loading="lazy" decoding="async" width="1932" height="590" src="/arcane-world-demo/_astro/IMG_1.DekmFKpK_ZoVx7E.webp" srcset=""></p>
+<h2 id="1-安装并打开-arcanedeskmacos">1. 安装并打开 ArcaneDesk(macOS)</h2>
+<p>打开下载好的 DMG,把 <strong>ArcaneDesk</strong> 拖进 <strong>Applications</strong>。</p>
+<p><img alt="DMG 安装窗口:把 ArcaneDesk 拖进 Applications" loading="lazy" decoding="async" width="1216" height="896" src="/arcane-world-demo/_astro/mac-dmg-install.DsEZ_VPD_ZFFwLt.webp" srcset=""></p>
+<p>ArcaneDesk 已经过 Apple 公证,macOS 首次打开会提示「“ArcaneDesk”是从互联网下载的 App。确定要打开它吗?」,点<strong>打开</strong>即可。</p>
+<p><img alt="macOS 首次打开的确认弹窗:点「打开」" loading="lazy" decoding="async" width="1390" height="700" src="/arcane-world-demo/_astro/mac-open-confirm.D5FaYvtC_21cqtk.webp" srcset=""></p>
+<p>Windows 无此提示,安装后直接打开即可。</p>
+<h2 id="2-打开-app">2. 打开 App</h2>
+<p>安装以后打开 App,默认进入「备团」模式。</p>
+<p><img alt="ArcaneDesk 备团模式首屏" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/IMG_2.SDgBTVt2_g75dc.webp" srcset=""></p>
+<h2 id="3-输入任意文字">3. 输入任意文字</h2>
+<p>键入文字后,会跳转到填写 Key 的界面。</p>
+<p><img alt="提示配置 Arcane Spark" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/IMG_3.CWcA8NAx_ZfJsJo.webp" srcset=""></p>
+<h2 id="4-填入-arcane-spark-key">4. 填入 Arcane Spark Key</h2>
+<p>填入加群后发放的 Arcane Spark Key。</p>
+<p><img alt="设置页填入 API Key" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/IMG_4.CK3Ow8MW_Z2sWXJU.webp" srcset=""></p>
+<h2 id="5-让-agent-安装-fvtt">5. 让 Agent 安装 FVTT</h2>
+<p>把第 0 步拿到的 TIMED URL 直接发给 Agent,或告诉它你已下载好的 FVTT 安装包路径,让它帮你安装。</p>
+<p><img alt="Agent 开始探测并安装 FVTT" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/IMG_5.C43SLug__Z2t9TKB.webp" srcset=""></p>
+<h2 id="6-模组全部默认装好">6. 模组全部默认装好</h2>
+<p>安装前只需确认一件事:是否装到默认路径(Core 默认 <code>/Applications</code>,Data 默认 <code>~/Library/Application Support/FoundryVTT</code>),回复「默认」即可。</p>
+<p><img alt="Agent 确认是否安装到默认路径" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/IMG_6.B1MMCHio_199hwL.webp" srcset=""></p>
+<p>确认后,发行清单 installDefaults 里的 5 组 26 个模组会全部自动装好,另外还包括 dnd5e 系统 5.3.3 和示例世界 arcane-demo 0.1.1。</p>
+<h3 id="core-组--战斗自动化运行时契约必装12-个">core 组 — 战斗自动化运行时契约(必装,12 个)</h3>
+<table>
+<thead>
+<tr>
+<th>模组</th>
+<th>版本</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>midi-qol</td>
+<td>13.0.63</td>
+<td>战斗自动化核心</td>
+</tr>
+<tr>
+<td>dae</td>
+<td>13.0.28</td>
+<td>动态效果激活</td>
+</tr>
+<tr>
+<td>times-up</td>
+<td>13.1.9</td>
+<td>效果过期管理</td>
+</tr>
+<tr>
+<td>socketlib</td>
+<td>1.1.3</td>
+<td>联网通信库</td>
+</tr>
+<tr>
+<td>lib-wrapper</td>
+<td>1.13.5.1</td>
+<td>模组兼容层</td>
+</tr>
+<tr>
+<td>itemacro</td>
+<td>3.0.1</td>
+<td>物品宏</td>
+</tr>
+<tr>
+<td>ActiveAuras</td>
+<td>0.12.7</td>
+<td>光环效果</td>
+</tr>
+<tr>
+<td>ATL</td>
+<td>v1.1.1</td>
+<td>Token 光照/视觉</td>
+</tr>
+<tr>
+<td>auraeffects</td>
+<td>1.5.2</td>
+<td>光环自动化</td>
+</tr>
+<tr>
+<td>dfreds-convenient-effects</td>
+<td>8.2.5</td>
+<td>便捷效果</td>
+</tr>
+<tr>
+<td>lib-dfreds-migrations</td>
+<td>1.0.2</td>
+<td>CE 迁移库</td>
+</tr>
+<tr>
+<td>lib-dfreds-ui-extender</td>
+<td>2.2.0</td>
+<td>CE UI 扩展</td>
+</tr>
+</tbody>
+</table>
+<h3 id="own-组--arcane-自有模块必装3-个">own 组 — Arcane 自有模块(必装,3 个)</h3>
+<table>
+<thead>
+<tr>
+<th>模组</th>
+<th>版本</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arcane-dnd5e-2014-automation</td>
+<td>0.3.19</td>
+<td>Arcane 战斗自动化</td>
+</tr>
+<tr>
+<td>arcane-dice-so-nice-dnd5e-fix</td>
+<td>0.1.0</td>
+<td>骰子修复</td>
+</tr>
+<tr>
+<td>zzzz_arcane_dnd5e_cn</td>
+<td>0.1.3</td>
+<td>车卡/法术/物品中文 overlay</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ui-组--新手向-ui2-个">ui 组 — 新手向 UI(2 个)</h3>
+<p>tidy5e-sheet 13.3.0(增强车卡界面)、foundryvtt-actor-studio 2.9.8(角色卡可视化编辑)。</p>
+<h3 id="fx-组--战斗动画与-3d-骰子约-16-gb5-个">fx 组 — 战斗动画与 3D 骰子(约 1.6 GB,5 个)</h3>
+<table>
+<thead>
+<tr>
+<th>模组</th>
+<th>版本</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dice-so-nice</td>
+<td>5.2.5</td>
+<td>3D 骰子</td>
+</tr>
+<tr>
+<td>sequencer</td>
+<td>3.6.11</td>
+<td>动画序列器</td>
+</tr>
+<tr>
+<td>autoanimations</td>
+<td>6.8.5</td>
+<td>攻击/法术自动动画</td>
+</tr>
+<tr>
+<td>JB2A_DnD5e</td>
+<td>0.8.8</td>
+<td>动画素材库(1557MB 大件)</td>
+</tr>
+<tr>
+<td>dnd5e-animations</td>
+<td>3.2.0</td>
+<td>额外动画包</td>
+</tr>
+</tbody>
+</table>
+<h3 id="zh-组--中文4-个对话为中文时自动追加">zh 组 — 中文(4 个,对话为中文时自动追加)</h3>
+<p>foundry_chn 13.350(核心界面中文)、5e_chn 5.3.0(dnd5e 界面中文)、babele 2.9.1(翻译桥)、zzz_mod_chn 13.92(旧代兼容)。</p>
+<h2 id="7-激活-fvtt-license">7. 激活 FVTT License</h2>
+<p>FVTT 启动成功后会停在 License 激活页。填入你购买的 License Key 并同意 EULA,然后告诉 ArcaneDesk 已经激活。</p>
+<p><img alt="Foundry License Key 激活页" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/IMG_7.BuURVQJb_Z1w0z3K.webp" srcset=""></p>
+<h2 id="8-启动-demo-世界">8. 启动 Demo 世界</h2>
+<p>默认带一个 Demo 世界,激活后在 Setup 页点「启动」,就可以直接在这个世界里开始跑团啦!</p>
+<p><img alt="Setup 页启动 Arcane Demo 世界" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/IMG_8.o_HR0Rng_16K8ri.webp" srcset=""></p>
+<h2 id="下一步">下一步</h2>
+<p>想在真实场景里开团(局域网面团投屏,或者云服务器网团)?看<a href="/arcane-world-demo/guide/table-setup/">开团指南</a>。</p>
+</article></div></main><footer class="site-footer"><div class="container"><div class="divider-ornament" aria-hidden="true"><span>◆</span></div><div class="footer-grid"><div class="footer-col"><h4>产品</h4><a href="/arcane-world-demo/#features">产品</a><a href="/arcane-world-demo/products/pack/">内容包</a><a href="/arcane-world-demo/roadmap">路线图</a></div><div class="footer-col"><h4>资源</h4><a href="/arcane-world-demo/docs/">文档</a><a href="/arcane-world-demo/products/cli/">CLI</a><a href="/arcane-world-demo/products/pack/">内容包</a></div><div class="footer-col"><h4>合规</h4><a href="/arcane-world-demo/#faq">FAQ</a></div></div><div class="footer-bottom"><div class="footer-legal"><span>© 2026 ArcaneDesk. 保留所有权利。</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026005474号-4</a></div><span>Foundry VTT 是 Foundry Gaming LLC 的商标。ArcaneDesk 不重新分发 Foundry 本体。</span></div></div></footer></div></body></html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Steps to install and enable Automation Pack in Foundry VTT."><meta name="generator" content="Astro v7.2.9"><link rel="icon" href="/arcane-world-demo/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/arcane-world-demo/favicon.png"><link rel="apple-touch-icon" href="/arcane-world-demo/apple-touch-icon.png"><title>Install Automation Pack | ArcaneDesk</title><link rel="canonical" href="https://arcanedesk.net/arcane-world-demo/en/docs/pack/install/"><link rel="alternate" hreflang="zh-CN" href="https://arcanedesk.net/arcane-world-demo/en/docs/pack/install/"><link rel="alternate" hreflang="en" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/pack/install/"><link rel="alternate" hreflang="x-default" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/pack/install/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:title" content="Install Automation Pack | ArcaneDesk"><meta property="og:description" content="Steps to install and enable Automation Pack in Foundry VTT."><meta property="og:url" content="https://arcanedesk.net/arcane-world-demo/en/docs/pack/install/"><meta property="og:site_name" content="ArcaneDesk"><meta property="og:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Install Automation Pack | ArcaneDesk"><meta name="twitter:description" content="Steps to install and enable Automation Pack in Foundry VTT."><meta name="twitter:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><link rel="stylesheet" href="/arcane-world-demo/_astro/MarketingLayout.YRsGKina.css"></head><body><div class="marketing-layout"><header class="site-header" id="site-header-s2awyu"><div class="container"><a class="site-brand" href="/arcane-world-demo/" aria-label="ArcaneDesk"><img class="site-brand-mark" src="/arcane-world-demo/_astro/arcane-mark.DKWRTYls.png" width="640" height="640" alt="" aria-hidden="true"><span>ArcaneDesk</span></a><nav class="site-nav" data-nav><a href="/arcane-world-demo/worlds/" class>奥法世界</a><a href="https://arcanemap.com/" target="_blank" rel="noopener noreferrer">奥法地图</a><a href="/arcane-world-demo/guide/table-setup/" class>开团指南</a><a href="/arcane-world-demo/docs/" class="active">文档</a><span class="lang-switch" aria-label="Language switch"><a href="https://arcanedesk.net/arcane-world-demo/en/docs/pack/install/" hreflang="zh-CN" class="active">中文</a><span>/</span><a href="https://arcanedesk.app/en/arcane-world-demo/en/docs/pack/install/" hreflang="en" class>EN</a></span></nav><button class="mobile-menu-btn" type="button" aria-label="Toggle menu" data-menu-btn aria-expanded="false">☰</button></div></header><script>(function(){const headerId = "site-header-s2awyu";
+
+  (function () {
+    const header = document.getElementById(headerId);
+    if (!header) return;
+    const btn = header.querySelector('[data-menu-btn]');
+    const nav = header.querySelector('[data-nav]');
+    const closeMenu = () => {
+      nav?.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    };
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    header.querySelector('[data-world-faq-link]')?.addEventListener('click', closeMenu);
+    header.querySelector('[data-world-contact-open]')?.addEventListener('click', () => {
+      const contactDialog = document.getElementById('worlds-contact-dialog');
+      if (contactDialog instanceof HTMLDialogElement) contactDialog.showModal();
+      closeMenu();
+    });
+  })();
+})();</script><main><div class="container docs-layout"><aside class="docs-sidebar"><nav aria-label="文档"><a href="/arcane-world-demo/docs/" class="docs-sidebar-home">文档中心</a><div class="docs-sidebar-group"><span class="docs-sidebar-label">ArcaneDesk</span><ul><li><a href="/arcane-world-demo/docs/app/">应用概览</a></li><li><a href="/arcane-world-demo/docs/app/startup-guide/">启动教程</a></li><li><a href="/arcane-world-demo/docs/app/mod-management/">mod管理</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane-fvtt CLI</span><ul><li><a href="/arcane-world-demo/docs/cli/getting-started/">快速开始</a></li><li><a href="/arcane-world-demo/docs/cli/turn-protocol/">Turn Protocol</a></li><li><a href="/arcane-world-demo/docs/cli/combat-flow/">标准战斗流程</a></li><li><a href="/arcane-world-demo/docs/cli/commands/">命令参考</a></li><li><a href="/arcane-world-demo/docs/cli/world-maintenance/">世界维护示例</a></li><li><a href="/arcane-world-demo/docs/cli/security-performance/">安全边界与性能</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">Automation Pack</span><ul><li><a href="/arcane-world-demo/docs/pack/">Pack 概览</a></li><li><a href="/arcane-world-demo/docs/pack/install/" class="active" aria-current="page">安装指南</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane mirror</span><ul><li><a href="/arcane-world-demo/docs/mirror/">国内镜像</a></li></ul></div></nav></aside><article class="docs-content"><h1>Install Automation Pack</h1><h2 id="install-via-manifest-url-recommended">Install via manifest URL (recommended)</h2>
+<ol>
+<li>Open the <a href="/arcane-world-demo/en/docs/mirror/">Mirror Catalog</a> page and find <code>arcane-dnd5e-2014-automation</code> in the “Arcane-owned modules” group.</li>
+<li>Click “Copy manifest URL”.</li>
+<li>In Foundry VTT’s “Configuration and Setup” → “Install Module” dialog, paste the URL into the “Manifest URL” field.</li>
+<li>Click “Install” and wait for the module to download.</li>
+<li>Enable the module in your world and confirm dependencies are active in the module settings.</li>
+</ol>
+<p>The mirror is hosted on Aliyun OSS in mainland China, so installation never touches GitHub.</p>
+<h2 id="install-the-recommended-dependencies">Install the recommended dependencies</h2>
+<p>All recommended modules (midi-qol, DAE, Item Macro, Active Auras, ATL, Aura Effects, Times Up, Foundry VTT Actor Studio) are listed in the <a href="/arcane-world-demo/en/docs/mirror/">Mirror Catalog</a> — install each one the same way with “Copy manifest URL”. The dnd5e system package is in the “System” group — note that systems install into <code>Data/systems/</code>, not <code>Data/modules/</code>.</p>
+<h2 id="dependency-check">Dependency check</h2>
+<p>After enabling the module, confirm the following:</p>
+<ol>
+<li>Install and enable the modules listed in <code>relationships.recommends</code> in <code>module.json</code>.</li>
+<li>Verify the dnd5e system version is <code>5.3.3</code>.</li>
+<li>Verify the Foundry VTT version is at least <code>13.351</code>.</li>
+</ol>
+<h2 id="updates">Updates</h2>
+<p>The mirror publishes every version at an immutable, version-pinned URL, so Foundry’s “Update Module” dialog <strong>will not</strong> discover new versions on its own. To update, copy the new version’s manifest URL from the <a href="/arcane-world-demo/en/docs/mirror/">Mirror Catalog</a> and repeat the install flow. Back up your world and module state before updating.</p>
+</article></div></main><footer class="site-footer"><div class="container"><div class="divider-ornament" aria-hidden="true"><span>◆</span></div><div class="footer-grid"><div class="footer-col"><h4>产品</h4><a href="/arcane-world-demo/#features">产品</a><a href="/arcane-world-demo/products/pack/">内容包</a><a href="/arcane-world-demo/roadmap">路线图</a></div><div class="footer-col"><h4>资源</h4><a href="/arcane-world-demo/docs/">文档</a><a href="/arcane-world-demo/products/cli/">CLI</a><a href="/arcane-world-demo/products/pack/">内容包</a></div><div class="footer-col"><h4>合规</h4><a href="/arcane-world-demo/#faq">FAQ</a></div></div><div class="footer-bottom"><div class="footer-legal"><span>© 2026 ArcaneDesk. 保留所有权利。</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026005474号-4</a></div><span>Foundry VTT 是 Foundry Gaming LLC 的商标。ArcaneDesk 不重新分发 Foundry 本体。</span></div></div></footer></div></body></html>

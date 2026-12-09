@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Overview, installation prerequisites, and core capabilities of the ArcaneDesk desktop app."><meta name="generator" content="Astro v7.2.9"><link rel="icon" href="/arcane-world-demo/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/arcane-world-demo/favicon.png"><link rel="apple-touch-icon" href="/arcane-world-demo/apple-touch-icon.png"><title>ArcaneDesk App | ArcaneDesk</title><link rel="canonical" href="https://arcanedesk.net/arcane-world-demo/en/docs/app/"><link rel="alternate" hreflang="zh-CN" href="https://arcanedesk.net/arcane-world-demo/en/docs/app/"><link rel="alternate" hreflang="en" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/app/"><link rel="alternate" hreflang="x-default" href="https://arcanedesk.app/en/arcane-world-demo/en/docs/app/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:title" content="ArcaneDesk App | ArcaneDesk"><meta property="og:description" content="Overview, installation prerequisites, and core capabilities of the ArcaneDesk desktop app."><meta property="og:url" content="https://arcanedesk.net/arcane-world-demo/en/docs/app/"><meta property="og:site_name" content="ArcaneDesk"><meta property="og:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ArcaneDesk App | ArcaneDesk"><meta name="twitter:description" content="Overview, installation prerequisites, and core capabilities of the ArcaneDesk desktop app."><meta name="twitter:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><link rel="stylesheet" href="/arcane-world-demo/_astro/MarketingLayout.YRsGKina.css"></head><body><div class="marketing-layout"><header class="site-header" id="site-header-v6c6g1"><div class="container"><a class="site-brand" href="/arcane-world-demo/" aria-label="ArcaneDesk"><img class="site-brand-mark" src="/arcane-world-demo/_astro/arcane-mark.DKWRTYls.png" width="640" height="640" alt="" aria-hidden="true"><span>ArcaneDesk</span></a><nav class="site-nav" data-nav><a href="/arcane-world-demo/worlds/" class>奥法世界</a><a href="https://arcanemap.com/" target="_blank" rel="noopener noreferrer">奥法地图</a><a href="/arcane-world-demo/guide/table-setup/" class>开团指南</a><a href="/arcane-world-demo/docs/" class="active">文档</a><span class="lang-switch" aria-label="Language switch"><a href="https://arcanedesk.net/arcane-world-demo/en/docs/app/" hreflang="zh-CN" class="active">中文</a><span>/</span><a href="https://arcanedesk.app/en/arcane-world-demo/en/docs/app/" hreflang="en" class>EN</a></span></nav><button class="mobile-menu-btn" type="button" aria-label="Toggle menu" data-menu-btn aria-expanded="false">☰</button></div></header><script>(function(){const headerId = "site-header-v6c6g1";
+
+  (function () {
+    const header = document.getElementById(headerId);
+    if (!header) return;
+    const btn = header.querySelector('[data-menu-btn]');
+    const nav = header.querySelector('[data-nav]');
+    const closeMenu = () => {
+      nav?.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    };
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    header.querySelector('[data-world-faq-link]')?.addEventListener('click', closeMenu);
+    header.querySelector('[data-world-contact-open]')?.addEventListener('click', () => {
+      const contactDialog = document.getElementById('worlds-contact-dialog');
+      if (contactDialog instanceof HTMLDialogElement) contactDialog.showModal();
+      closeMenu();
+    });
+  })();
+})();</script><main><div class="container docs-layout"><aside class="docs-sidebar"><nav aria-label="文档"><a href="/arcane-world-demo/docs/" class="docs-sidebar-home">文档中心</a><div class="docs-sidebar-group"><span class="docs-sidebar-label">ArcaneDesk</span><ul><li><a href="/arcane-world-demo/docs/app/" class="active" aria-current="page">应用概览</a></li><li><a href="/arcane-world-demo/docs/app/startup-guide/">启动教程</a></li><li><a href="/arcane-world-demo/docs/app/mod-management/">mod管理</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane-fvtt CLI</span><ul><li><a href="/arcane-world-demo/docs/cli/getting-started/">快速开始</a></li><li><a href="/arcane-world-demo/docs/cli/turn-protocol/">Turn Protocol</a></li><li><a href="/arcane-world-demo/docs/cli/combat-flow/">标准战斗流程</a></li><li><a href="/arcane-world-demo/docs/cli/commands/">命令参考</a></li><li><a href="/arcane-world-demo/docs/cli/world-maintenance/">世界维护示例</a></li><li><a href="/arcane-world-demo/docs/cli/security-performance/">安全边界与性能</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">Automation Pack</span><ul><li><a href="/arcane-world-demo/docs/pack/">Pack 概览</a></li><li><a href="/arcane-world-demo/docs/pack/install/">安装指南</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane mirror</span><ul><li><a href="/arcane-world-demo/docs/mirror/">国内镜像</a></li></ul></div></nav></aside><article class="docs-content"><h1>ArcaneDesk App</h1><p>ArcaneDesk is a desktop app for DMs who run FVTT, bundling Foundry VTT installation, management, and assistive AI agents into one installer, with support for Windows and macOS.</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>Windows 10/11 or macOS</li>
+<li>A valid Foundry VTT license</li>
+<li>Model service — pick one:
+<ul>
+<li>Bring your own model API key (BYOK), plus an optional separate speech recognition key</li>
+<li>Or subscribe to the official Arcane Spark Key</li>
+</ul>
+</li>
+</ul>
+<h2 id="core-capabilities">Core capabilities</h2>
+<ul>
+<li><strong>One-click install</strong>: download, install, and runtime fully managed. No Node, no command line — ready to run a session out of the box.</li>
+<li><strong>Assisted prep</strong>: the content agent preps alongside you — modules and world lore organized, character sheets synced, everything ready before the session starts.</li>
+<li><strong>Automated combat</strong>: the combat agent runs the turn flow — initiative, actions, and resolution advance on their own while you narrate the scene.</li>
+</ul>
+<h2 id="two-modes">Two modes</h2>
+<h3 id="prep-mode-prepping">Prep mode (Prepping)</h3>
+<p><img alt="Prep mode home screen" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/mode-prep.pWt7AkEw_5KhbV.webp" srcset=""></p>
+<p>Prep mode is designed around session preparation and does three things:</p>
+<ol>
+<li><strong>Prep content work (file read/write)</strong>: inside the current prep workspace (<code>workspaces/prep</code>) — read and write Markdown notes (plot outlines, house rules, campaign settings); design NPCs, locations, encounters, and items; build an Obsidian vault from module PDFs and search stories, characters, and locations.</li>
+<li><strong>FVTT install &amp; ops</strong>: driven by the matching skills — install/repair/upgrade/migrate Foundry VTT 13 (handling ZIP/EXE/DMG, the dnd5e system, and Arcane modules); daily ops such as starting/stopping the server, reading logs, troubleshooting port 30000 conflicts, switching worlds, and handling options.json.lock.</li>
+<li><strong>FVTT world sync</strong>: with the GM panel open on the right, it calls Foundry’s public Document API to sync the Actors, Items, JournalEntries, Scenes, etc. you ask for into the current world — with pre-write confirmation (game.ready + isGM), dedupe, and read-back verification. Nothing gets written carelessly.</li>
+</ol>
+<p>Skill files (loaded automatically when needed):</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arcane-fvtt-ops</td>
+<td>Server start/stop, logs, ports, world switching</td>
+</tr>
+<tr>
+<td>arcane-fvtt-setup</td>
+<td>Fresh install / upgrade / migration of FVTT</td>
+</tr>
+<tr>
+<td>arcane-module-reader</td>
+<td>Module PDF → Obsidian vault</td>
+</tr>
+<tr>
+<td>arcane-actor-images</td>
+<td>Portrait and token image maintenance</td>
+</tr>
+</tbody>
+</table>
+<p>Constraints:</p>
+<ul>
+<li>It can only read and write files inside the current workspace; anything outside is handed to you for manual action</li>
+<li>PowerShell 5.1 on Windows, Bash on macOS — you will never be asked to install Node or a package manager</li>
+<li>Real-time combat operations (turn advancement, action execution) are out of prep scope — switch to combat mode for those</li>
+</ul>
+<h3 id="combat-mode">Combat mode</h3>
+<p><img alt="Combat mode home screen" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/mode-combat.fpH01WfV_22NdwH.webp" srcset=""></p>
+<p>Combat mode is ArcaneDesk’s embedded real-time combat copilot, facing the DM directly — a completely different toolset from prep mode. Its core job: turning your spoken “who does what to whom” into real combat operations in the Foundry world — resolving hits, rolling damage, advancing turns.</p>
+<p>Tools it uses:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>combat_battle_context</td>
+<td>Battle handbook: the catalog of actions available in this battle (attacks/spells/features), read once per battle</td>
+</tr>
+<tr>
+<td>combat_turn_context</td>
+<td>Live turn state: whose turn it is, which actions are available, target HP, etc. — required reading before every decision</td>
+</tr>
+<tr>
+<td>combat_execute_turn</td>
+<td>Submits an action (actions + targets + inputs) and returns a four-state receipt</td>
+</tr>
+<tr>
+<td>world_status</td>
+<td>Read-only world information</td>
+</tr>
+<tr>
+<td>foundry_open / browser_evaluate</td>
+<td>Opens the panel, bounded page diagnostics</td>
+</tr>
+</tbody>
+</table>
+<p>Key rules (very different from prep mode):</p>
+<ul>
+<li><strong>Trust tools, not memory, for live state</strong>: the DM and players may drag tokens, change HP, or roll dice at any time, so the turn context is re-read before every command; anything in the conversation history is treated as stale.</li>
+<li><strong>No tactical refereeing</strong>: distance, range, positioning, and movement legality are judged by the execution layer and the DM; movement itself is done manually by the DM.</li>
+<li>Advantage/disadvantage and spell-slot levels are only passed when you explicitly say so — never inferred tactically.</li>
+<li>Actions are executed and turns advanced only when the DM explicitly asks; by default it executes without advancing.</li>
+<li>Execution receipts come in four states: completed / rejected / partial / indeterminate. partial and indeterminate are never retried — they are handed to the DM for adjudication.</li>
+</ul>
+<h2 id="related-projects">Related projects</h2>
+<ul>
+<li><a href="/arcane-world-demo/en/docs/cli/getting-started/">arcane-fvtt CLI</a>: a developer-focused local Foundry operation CLI.</li>
+<li><a href="/arcane-world-demo/en/docs/pack/">Automation Pack</a>: a curated D&amp;D 5e 2014 Chinese automation pack.</li>
+</ul>
+</article></div></main><footer class="site-footer"><div class="container"><div class="divider-ornament" aria-hidden="true"><span>◆</span></div><div class="footer-grid"><div class="footer-col"><h4>产品</h4><a href="/arcane-world-demo/#features">产品</a><a href="/arcane-world-demo/products/pack/">内容包</a><a href="/arcane-world-demo/roadmap">路线图</a></div><div class="footer-col"><h4>资源</h4><a href="/arcane-world-demo/docs/">文档</a><a href="/arcane-world-demo/products/cli/">CLI</a><a href="/arcane-world-demo/products/pack/">内容包</a></div><div class="footer-col"><h4>合规</h4><a href="/arcane-world-demo/#faq">FAQ</a></div></div><div class="footer-bottom"><div class="footer-legal"><span>© 2026 ArcaneDesk. 保留所有权利。</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026005474号-4</a></div><span>Foundry VTT 是 Foundry Gaming LLC 的商标。ArcaneDesk 不重新分发 Foundry 本体。</span></div></div></footer></div></body></html>

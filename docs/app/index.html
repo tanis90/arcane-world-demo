@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="ArcaneDesk 桌面应用的概述、安装前提与核心能力。"><meta name="generator" content="Astro v7.2.9"><link rel="icon" href="/arcane-world-demo/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/arcane-world-demo/favicon.png"><link rel="apple-touch-icon" href="/arcane-world-demo/apple-touch-icon.png"><title>ArcaneDesk 应用 | ArcaneDesk</title><link rel="canonical" href="https://arcanedesk.net/arcane-world-demo/docs/app/"><link rel="alternate" hreflang="zh-CN" href="https://arcanedesk.net/arcane-world-demo/docs/app/"><link rel="alternate" hreflang="en" href="https://arcanedesk.app/en/arcane-world-demo/docs/app/"><link rel="alternate" hreflang="x-default" href="https://arcanedesk.app/en/arcane-world-demo/docs/app/"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta property="og:title" content="ArcaneDesk 应用 | ArcaneDesk"><meta property="og:description" content="ArcaneDesk 桌面应用的概述、安装前提与核心能力。"><meta property="og:url" content="https://arcanedesk.net/arcane-world-demo/docs/app/"><meta property="og:site_name" content="ArcaneDesk"><meta property="og:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ArcaneDesk 应用 | ArcaneDesk"><meta name="twitter:description" content="ArcaneDesk 桌面应用的概述、安装前提与核心能力。"><meta name="twitter:image" content="https://tanis90.github.io/posters/og-arcane-desk.png"><link rel="stylesheet" href="/arcane-world-demo/_astro/MarketingLayout.YRsGKina.css"></head><body><div class="marketing-layout"><header class="site-header" id="site-header-xsihyx"><div class="container"><a class="site-brand" href="/arcane-world-demo/" aria-label="ArcaneDesk"><img class="site-brand-mark" src="/arcane-world-demo/_astro/arcane-mark.DKWRTYls.png" width="640" height="640" alt="" aria-hidden="true"><span>ArcaneDesk</span></a><nav class="site-nav" data-nav><a href="/arcane-world-demo/worlds/" class>奥法世界</a><a href="https://arcanemap.com/" target="_blank" rel="noopener noreferrer">奥法地图</a><a href="/arcane-world-demo/guide/table-setup/" class>开团指南</a><a href="/arcane-world-demo/docs/" class="active">文档</a><span class="lang-switch" aria-label="Language switch"><a href="https://arcanedesk.net/arcane-world-demo/docs/app/" hreflang="zh-CN" class="active">中文</a><span>/</span><a href="https://arcanedesk.app/en/arcane-world-demo/docs/app/" hreflang="en" class>EN</a></span></nav><button class="mobile-menu-btn" type="button" aria-label="Toggle menu" data-menu-btn aria-expanded="false">☰</button></div></header><script>(function(){const headerId = "site-header-xsihyx";
+
+  (function () {
+    const header = document.getElementById(headerId);
+    if (!header) return;
+    const btn = header.querySelector('[data-menu-btn]');
+    const nav = header.querySelector('[data-nav]');
+    const closeMenu = () => {
+      nav?.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    };
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+
+    header.querySelector('[data-world-faq-link]')?.addEventListener('click', closeMenu);
+    header.querySelector('[data-world-contact-open]')?.addEventListener('click', () => {
+      const contactDialog = document.getElementById('worlds-contact-dialog');
+      if (contactDialog instanceof HTMLDialogElement) contactDialog.showModal();
+      closeMenu();
+    });
+  })();
+})();</script><main><div class="container docs-layout"><aside class="docs-sidebar"><nav aria-label="文档"><a href="/arcane-world-demo/docs/" class="docs-sidebar-home">文档中心</a><div class="docs-sidebar-group"><span class="docs-sidebar-label">ArcaneDesk</span><ul><li><a href="/arcane-world-demo/docs/app/" class="active" aria-current="page">应用概览</a></li><li><a href="/arcane-world-demo/docs/app/startup-guide/">启动教程</a></li><li><a href="/arcane-world-demo/docs/app/mod-management/">mod管理</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane-fvtt CLI</span><ul><li><a href="/arcane-world-demo/docs/cli/getting-started/">快速开始</a></li><li><a href="/arcane-world-demo/docs/cli/turn-protocol/">Turn Protocol</a></li><li><a href="/arcane-world-demo/docs/cli/combat-flow/">标准战斗流程</a></li><li><a href="/arcane-world-demo/docs/cli/commands/">命令参考</a></li><li><a href="/arcane-world-demo/docs/cli/world-maintenance/">世界维护示例</a></li><li><a href="/arcane-world-demo/docs/cli/security-performance/">安全边界与性能</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">Automation Pack</span><ul><li><a href="/arcane-world-demo/docs/pack/">Pack 概览</a></li><li><a href="/arcane-world-demo/docs/pack/install/">安装指南</a></li></ul></div><div class="docs-sidebar-group"><span class="docs-sidebar-label">arcane mirror</span><ul><li><a href="/arcane-world-demo/docs/mirror/">国内镜像</a></li></ul></div></nav></aside><article class="docs-content"><h1>ArcaneDesk 应用</h1><p>ArcaneDesk 是面向使用 FVTT 的 DM 的桌面应用,把 Foundry VTT 安装、管理、以及辅助 AI Agent 收敛为一个安装包,支持 Windows 和 macOS。</p>
+<h2 id="安装前提">安装前提</h2>
+<ul>
+<li>Windows 10/11 或 macOS</li>
+<li>自备有效的 Foundry VTT 官方授权</li>
+<li>模型服务二选一:
+<ul>
+<li>自备大模型 API Key(BYOK),以及可选:独立语音识别 Key</li>
+<li>订阅官方 Arcane Spark Key</li>
+</ul>
+</li>
+</ul>
+<h2 id="核心能力">核心能力</h2>
+<ul>
+<li><strong>一键安装</strong>:下载、安装、运行环境全托管。不用碰 Node 和命令行,装完就是能开团的状态。</li>
+<li><strong>辅助备团</strong>:内容 Agent 陪你备团:整理模组与世界资料,同步角色卡,开场前一切就绪。</li>
+<li><strong>自动战斗</strong>:战斗 Agent 接管回合流程:先攻、行动、结算自动推进,你只管描述场面。</li>
+</ul>
+<h2 id="两种模式">两种模式</h2>
+<h3 id="备团模式prepping">备团模式(Prepping)</h3>
+<p><img alt="备团模式首屏" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/mode-prep.pWt7AkEw_5KhbV.webp" srcset=""></p>
+<p>备团模式围绕跑团准备设计,主要干三件事:</p>
+<ol>
+<li><strong>备团内容工作(文件读写)</strong>:在当前的跑团工作目录(<code>workspaces/prep</code>)内读写 Markdown 笔记(剧情大纲、房规、战役设定);设计 NPC、地点、遭遇、物品;按模组 PDF 建立 Obsidian 资料库,检索剧情/人物/地点。</li>
+<li><strong>FVTT 装机与运维</strong>:按对应 skill 执行安装/修复/升级/迁移 Foundry VTT 13(处理 ZIP/EXE/DMG、dnd5e 和 Arcane 模组);日常运维:启停服务器、看日志、排查 30000 端口占用、切换世界、处理 options.json.lock。</li>
+<li><strong>FVTT 世界同步</strong>:右侧 GM 页面打开后,调用 Foundry 公开 Document API,把你要求的 Actor、Item、JournalEntry、Scene 等同步进当前世界;只做写入前的确认(game.ready + isGM)、查重、回读验证,不会乱写。</li>
+</ol>
+<p>可用的技能文件(需要时会自动加载):</p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arcane-fvtt-ops</td>
+<td>服务器启停/日志/端口/世界切换</td>
+</tr>
+<tr>
+<td>arcane-fvtt-setup</td>
+<td>全新安装/升级/迁移 FVTT</td>
+</tr>
+<tr>
+<td>arcane-module-reader</td>
+<td>模组 PDF → Obsidian 资料库</td>
+</tr>
+<tr>
+<td>arcane-actor-images</td>
+<td>人物头像与 token 图维护</td>
+</tr>
+</tbody>
+</table>
+<p>约束提醒:</p>
+<ul>
+<li>只能读写当前工作目录内的文件;外部文件会请你手动操作</li>
+<li>Windows 用 PowerShell 5.1,macOS 用 Bash;不会让你另装 Node 或包管理器</li>
+<li>战斗中的实时操作(回合推进、动作执行)不在备团范围,那种需求请切到战斗模式</li>
+</ul>
+<h3 id="战斗模式combat">战斗模式(Combat)</h3>
+<p><img alt="战斗模式首屏" loading="lazy" decoding="async" width="2384" height="1504" src="/arcane-world-demo/_astro/mode-combat.fpH01WfV_22NdwH.webp" srcset=""></p>
+<p>战斗模式是 ArcaneDesk 内嵌的战斗中实时操控副驾驶,直接面对 DM,和备团模式是两套完全不同的工具面。核心职责:把你口头说的「谁对谁做什么」变成 Foundry 世界里真实的战斗操作——判定命中、结算伤害、推进回合。</p>
+<p>用哪些工具:</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>combat_battle_context</td>
+<td>战斗手册:本场战斗可用的动作目录(攻击/施法/技能),一场读一次</td>
+</tr>
+<tr>
+<td>combat_turn_context</td>
+<td>实时回合状态:当前是谁的回合、能放哪些动作、目标 HP 等,每次决策前必读</td>
+</tr>
+<tr>
+<td>combat_execute_turn</td>
+<td>提交动作(actions + 目标 + 输入),返回四态回执</td>
+</tr>
+<tr>
+<td>world_status</td>
+<td>只读世界信息</td>
+</tr>
+<tr>
+<td>foundry_open / browser_evaluate</td>
+<td>打开面板、有界页面诊断</td>
+</tr>
+</tbody>
+</table>
+<p>关键规则(和备团模式很不一样):</p>
+<ul>
+<li><strong>实时状态只信工具不信记忆</strong>:DM 和玩家会随时手动拖 token、改 HP、掷骰,每次指令前都重新读 turn-context;对话历史里的状态一律过期。</li>
+<li><strong>不做战术裁判</strong>:距离、射程、站位、走位合法性不归它判,由执行期和 DM 负责;走位由 DM 手动操作。</li>
+<li>优劣势、环位只在你明确说的时候才传,不按战术自行推断。</li>
+<li>只在 DM 明确要求时执行动作、推进回合;默认只执行不推进。</li>
+<li>执行回执有 completed / rejected / partial / indeterminate 四态,partial 和 indeterminate 禁止重试,交给 DM 裁定。</li>
+</ul>
+<h2 id="相关项目">相关项目</h2>
+<ul>
+<li><a href="/arcane-world-demo/docs/cli/getting-started/">arcane-fvtt CLI</a>:开发者向的本地 Foundry 操作 CLI。</li>
+<li><a href="/arcane-world-demo/docs/pack/">Automation Pack</a>:D&amp;D 5e 2014 中文自动化内容包。</li>
+</ul>
+</article></div></main><footer class="site-footer"><div class="container"><div class="divider-ornament" aria-hidden="true"><span>◆</span></div><div class="footer-grid"><div class="footer-col"><h4>产品</h4><a href="/arcane-world-demo/#features">产品</a><a href="/arcane-world-demo/products/pack/">内容包</a><a href="/arcane-world-demo/roadmap">路线图</a></div><div class="footer-col"><h4>资源</h4><a href="/arcane-world-demo/docs/">文档</a><a href="/arcane-world-demo/products/cli/">CLI</a><a href="/arcane-world-demo/products/pack/">内容包</a></div><div class="footer-col"><h4>合规</h4><a href="/arcane-world-demo/#faq">FAQ</a></div></div><div class="footer-bottom"><div class="footer-legal"><span>© 2026 ArcaneDesk. 保留所有权利。</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">滇ICP备2026005474号-4</a></div><span>Foundry VTT 是 Foundry Gaming LLC 的商标。ArcaneDesk 不重新分发 Foundry 本体。</span></div></div></footer></div></body></html>
